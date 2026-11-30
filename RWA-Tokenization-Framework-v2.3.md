@@ -1,0 +1,643 @@
+# RWA Tokenization Framework — Founder: Amirhossein Gorbaniyan
+
+**Version 2.3 — Public Release Edition**
+**Founder and Principal Architect: Amirhossein Gorbaniyan**
+**Date: 1 December 2026**
+
+**License:** This document is released under the Creative Commons Attribution 4.0 International License (CC BY 4.0). You are free to share and adapt this Framework, including for commercial purposes, provided you give appropriate credit to the author. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.
+
+---
+
+## Preface: Purpose and Status of This Document
+
+This document sets out an open, non-binding framework addressed to governments, central banks, financial regulatory authorities, and any other interested party. Its purpose is to facilitate the implementation of a secure, transparent, and trustworthy framework for the tokenization of Real-World Assets ("RWA"), while requiring minimal changes to existing legislation **for the pilot** — that is, minimal legislative change for a controlled pilot conducted under existing securities law or within a regulatory sandbox, not for operational scale (see Sections 1, 10, and 11).
+
+This Framework is a public standard, free for anyone to use, reproduce, and adapt under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0). No fee is payable, no approval is required, and no permission need be sought from the author for any use of this Framework. The sole condition of use is attribution: every use, reproduction, and derivative of this Framework must credit "Amirhossein Gorbaniyan — Founder and Principal Architect" (see Section 6). Under CC BY 4.0, this attribution requirement applies to every reuse and derivative, and it is the mechanism by which the author's name remains attached to this Framework permanently, unless the author himself requests its removal from a particular version under Section 6.6. Section 6.6 states the conditions that protect the author's name against misuse of modified versions.
+
+Version 2.3 supersedes Version 2.2. Version 2.0 (Public Release Edition) removed the royalty and veto provisions of the Sovereign Pilot Edition (Version 1.22) and released the Framework as an open standard. No royalty, no veto, no logo licensing, and no staged identity disclosure apply under this Framework, and none is reintroduced by this edition.
+
+This Framework is published together with an Operational Companion, Version 2.3, which sets out the operational detail supporting implementation — the detailed risk matrix, the full damage compensation reserve fund, asset-layer and registry operations, worked token models, the detailed redemption procedure, jurisdictional adaptation examples, the implementation roadmap, the governance memorandum, the special-circumstances guide, the full simulation, the extended protocols, and the lighter-weight company layer — for the provisions listed in Section 7.4.
+
+This edition is aligned with international regulations as of 22 November 2026 (see Section 10). The Foundation provisions were reframed as suggested (non-mandatory) clauses on 23 November 2026 (see Section 7.3).
+
+Version 2.1 (24 November 2026) closes gaps identified in an independent review of Version 2.0: it adds pilot success criteria and stop conditions (Sections 2.5–2.6), independent pilot evaluation (Section 2.7), data protection and cybersecurity requirements (Section 3.5), a legal-rights and asset-linkage model (Section 4.4), a mandatory per-pilot redemption specification (Section 5), a pilot governance matrix (Section 7.5), and a regulatory change log (Section 10.4); it phases the pilot into two stages (Section 12); and it renames the second custody role (Independent Custody Oversight, Section 3.1) and distinguishes the three levels of dispute resolution (Section 3.3). This edition defines the scope of the test, responsibilities, success criteria, stop conditions, and the method of protecting participants' rights.
+
+Version 2.2 (24 November 2026) corrects five issues identified in a further review of Version 2.1: it separates the Phase A gate criteria from the pilot-completion criteria (Section 2.5); it corrects the pilot governance matrix so that operational accountability rests with the licensed operator of each activity (Section 7.5); it harmonizes the attribution provisions so that permanent attribution and the author's removal right under Section 6.6 are stated consistently (Preface, Section 6.2, Concluding Note); it removes overstatements in the benefits section (Section 11); and it states the basis for the 0.5% pilot escrow ratio (Section 3.1).
+
+Version 2.3 (1 December 2026) addresses the issues identified in an independent strict critique of Version 2.2. It (a) repairs the pilot success criteria table in Section 2.5 and separates the Phase A gate from the pilot-completion gate cleanly; (b) makes the redemption timelines in Section 5 conditional on a pre-agreed, pre-tested funding source, and adds a new Section 5.1, "Redemption Liquidity Requirement", including a designated liquidity backstop role; (c) retires the 0.5% flat rate as the sole rule for the Damage Compensation Reserve Fund and replaces it with a risk-based minimum in Section 3.1, and deletes the EU Deposit Guarantee Directive analogy as justification; (d) requires a per-asset Co-Ownership Deed, confirmed by local counsel before issuance, for any residential or fractional asset under Section 4.1, and restricts housing gradual ownership to Phase B and the operational phase; (e) defines the Interim Trustee in writing in Section 8.2; (f) replaces the seven-day paper-trading rule in Section 13.2 with a halt-and-offline-log regime; (g) adds a new Section 3.6, "Token-Native Minimum", and states honestly what distinguishes tokenization from classic securitisation where a traditional centralised system is used; (h) adopts a verifiable-attestation model for identity and AML/KYC in Sections 3.3 and 3.5; (i) reframes "minimal legislative change" as minimal for the pilot under existing securities law or a sandbox, not for scale, in Sections 1, 10, and 11; and (j) updates the Singapore simulation in Section 12 to the new rules. No section of Version 2.2 has been silently dropped.
+
+This Framework is a technical-legal proposal, not a law. Its provisions are non-binding until they are incorporated, by reference or in substance, into a duly executed Implementation Agreement between the parties concerned. Adopting governments remain responsible for aligning the Framework with their own legislation, with the support of licensed local counsel (see Section 7.2).
+
+**Clarification on Binding Language:** certain provisions of this document are drafted using mandatory language (e.g., "shall," "is required to") to reflect the terms the parties intend to adopt. Notwithstanding such language, no provision of this document creates a legally enforceable obligation on any party unless and until it is incorporated into a duly executed Implementation Agreement. Prior to the execution of an Implementation Agreement, this document represents the author's proposed terms only.
+
+---
+
+## Key Definitions
+
+- **Foundation:** an independent, non-profit legal entity that adopting governments may, at their discretion, establish in the future to steward the Framework as a community-governed standard (see Section 7.3). Its precise legal form (e.g., foundation, trust, or non-profit company) would be determined at the time of establishment, based on independent legal advice in the chosen jurisdiction.
+- **Neutral Jurisdiction:** a jurisdiction for the Foundation's establishment that is not the domicile of the author and is not exclusively tied to any single adopting government, selected to preserve the Foundation's political and administrative independence.
+- **Implementation Partner:** a licensed professional entity (such as a law firm) engaged by an adopting government to support the legal, regulatory, or technical execution of this Framework, under a separate written agreement.
+- **Implementation Agreement:** a separate written agreement between an adopting government and the relevant parties giving effect to this Framework within that government's jurisdiction.
+- **Pilot Participants:** only the identified and approved companies and parties taking part within the scope of a pilot. Wherever this document uses the term "investors" in connection with a pilot, it refers to Pilot Participants, not to the general public.
+- **Controlled Secondary Transactions:** limited buying and selling between independent, approved parties; not a market with public access.
+- **Future Operational Phase:** a separate phase that may follow a successful pilot, decided by the adopting government only after the pilot results have been assessed and a legal review completed.
+- **Successful Adoption:** in a given country, the completion of at least 12 months of activity without mandatory suspension (except in cases of force majeure under Section 8.1), together with the completion of at least one full, successful redemption cycle (pursuant to Section 5), the meeting of the pilot success criteria (Section 2.5), and confirmation by the independent pilot evaluator (Section 2.7) that the pilot's final report fairly presents its results, in that country.
+- **Redemption Obligor:** the party named in the issuance terms as obliged to pay on redemption (see Section 5).
+- **Liquidity Backstop:** the party or facility named in the issuance terms as the designated source of redemption funding of last resort within the pilot's own arrangements (see Section 5.1). The Liquidity Backstop is never the government.
+- **Co-Ownership Deed:** the per-asset deed required by Section 4.1 for any residential or fractional asset, confirmed by local counsel before issuance.
+
+---
+
+## Table of Contents
+
+1. Executive Summary
+2. Recommended Pilot Scope, Boundaries and Risk Containment
+3. Four-Layer Architecture
+4. Token Legal Model
+5. Redemption Mechanism
+6. Attribution and License
+7. Governance
+8. Force Majeure and Emergency Continuity Protocol
+9. Severability
+10. Institutional Adoptability and Global Alignment
+11. Benefits of Adoption for Governments
+12. Implementation Simulation — Singapore (Proof of Concept)
+13. Soft Failure Protocol
+- Concluding Note
+
+---
+
+## 1. Executive Summary
+
+This Framework is a neutral, non-political, sovereignty-centered standard for the tokenization of real-world assets (real estate, gold, commodities, industrial equipment, and the like), designed around four core objectives:
+
+1. Preserving legal security and investor protection
+2. Minimizing changes to national legislation **for the pilot**, conducted under existing securities law or within a regulatory sandbox (see Section 10)
+3. Generating sustainable revenue for governments without imposing price or liquidity risk
+4. Enabling extensibility and alignment with international standards
+
+### Key Features
+
+- The government assumes no price or liquidity risk. This Framework does not claim to eliminate risk altogether; rather, it minimizes and distributes remaining operational and regulatory risks through defined mechanisms (Section 8). The government does not fund redemptions (Section 5.1) and does not guarantee the Damage Compensation Reserve Fund (Section 3.1).
+- Government revenue is derived from transparent fees and digital levies.
+- Responsibilities are separated among the custodian, registrar, market, regulator, and any future community governance body.
+- The Framework is free to use under CC BY 4.0: no license fee, no royalty, and no approval is required for adoption.
+- Local currency: each country conducts transactions in its own official currency.
+- Two token types: Fungible and Non-Fungible.
+- Emergency Continuity Protocol: even under a worst-case scenario, investor rights remain legally preserved and market continuity is pursued through the defined continuity procedures (subject to applicable law and asset safety).
+- **Scope of the "minimal legislative change" claim:** the claim in objective 2 above applies to the pilot only. A pilot can, in most jurisdictions surveyed, proceed by classifying each token under the securities law already in force, or within a sandbox. Operational scale is a different matter: it requires legislation in the three areas listed as gating items in Section 10.2 (token property rights, stablecoin issuance, and DLT market infrastructure at scale). Nothing in this Framework should be read as claiming that a full-scale tokenized market can operate without new legislation.
+
+---
+
+## 2. Recommended Pilot Scope, Boundaries and Risk Containment
+
+### 2.1 Purpose and Recommended Scope
+
+This Framework is designed to be introduced through a controlled, limited-scale pilot that tests the legal, technical, operational, and commercial mechanisms of Real-World Asset (RWA) tokenization. A limited pilot is the recommended deployment path; it is a recommendation for adopters, not a restriction on the distribution of this document, which is public.
+
+The initial pilot is intended to use one asset of limited, controlled scale as its primary test case (example: a 500-tonne aluminum warehouse), together with a small number of participating companies. Its purpose is to evaluate asset verification, token issuance, the legal rights associated with tokens, controlled transfers, Controlled Secondary Transactions, settlement, and redemption. This single-asset stage is Phase A of the pilot (see Section 12); a second stage, Phase B, adds two to three independent assets under controlled conditions, gated on Phase A success against the Phase A gate criteria in Section 2.5 and separate regulator approval.
+
+### 2.2 Limited Participation in the Pilot
+
+The initial pilot is not intended to constitute a public offering or a public-market launch. Participation is intended to remain limited to Pilot Participants under the applicable legal and regulatory arrangements.
+
+No broad public solicitation, unrestricted public distribution, or mass-market investor onboarding is contemplated as part of this initial testing phase. This limitation applies to the pilot deployment only; the Framework document itself is public and freely available.
+
+The precise legal classification of the proposed transactions, and any applicable authorization, registration, exemption, or other regulatory requirements, must be assessed and confirmed in the host jurisdiction before the relevant activities begin. The limited scale of the pilot does not, by itself, establish an exemption from applicable law.
+
+### 2.3 Risk Containment and Controlled Testing
+
+The pilot is deliberately limited in scope so that technical, legal, operational, or commercial failures can be identified before any broader deployment is considered. The initial asset volume, participant group, transaction activity, and operational exposure should be restricted to levels agreed by the pilot parties and permitted by applicable law.
+
+The pilot is an evidence-gathering and validation exercise. It is not, by itself, evidence that the Framework is ready for public distribution, large-scale deployment, or adoption across multiple jurisdictions.
+
+### 2.4 Expansion Requires a Separate Decision
+
+Any expansion beyond the initial pilot — including additional asset classes, a larger participant group, public distribution, or deployment in another jurisdiction — requires a separate assessment of the pilot results, legal requirements, operational readiness, and risk controls.
+
+No such expansion should be presumed or automatically authorized by the successful completion of the initial pilot.
+
+Phase B of the pilot (Section 12) is not an expansion under this section: it is a gated stage of the pilot itself, requiring Phase A success against the Phase A gate criteria in Section 2.5 and separate regulator approval.
+
+### 2.5 Pilot Success Criteria
+
+The pilot is assessed against the following eight measurable criteria. A criterion is met only when its threshold is satisfied and its measurement method has been applied and recorded in the pilot's periodic reporting. The independent pilot evaluator (Section 2.7) confirms the assessment in the pilot's final report.
+
+| # | Criterion | Threshold | Measurement method |
+|---|-----------|-----------|--------------------|
+| 1 | Asset verification | 100% of pilot assets independently verified | Independent appraiser and custody verification records for each asset, checked at each reporting point |
+| 2 | Legal recognition | Token legal rights confirmed under host law for each asset | Written legal assessment on file confirming the token's legal status and the applicable rights model (Section 4.4) |
+| 3 | Registry accuracy | 100% — no unresolved discrepancy between the registry record and the tokenized assets | Reconciliation of the registry against custody records and issuance terms at each reporting point; every discrepancy logged and resolved before the next reporting point |
+| 4 | Settlement | All trades settled within T+2 business days | Registry settlement records reviewed at each reporting point; any trade exceeding T+2 business days logged with its cause |
+| 5 | Redemption | At least one full, successful redemption cycle completed within the timelines in Section 5 | Completion of a redemption from request to payment within 10 business days for FTs and 45 days for NFTs, recorded in the pilot's reporting |
+| 6 | Custody | No unresolved custody discrepancy | Custody records reconciled against the registry at each reporting point; every discrepancy logged and resolved before the next reporting point |
+| 7 | Compliance | All required legal controls completed | Compliance checklist (AML/KYC, licensing, disclosure) signed off by the responsible licensed parties and confirmed by the regulator |
+| 8 | Incident management | 100% of incidents logged; every incident resolved or under a documented response | Incident log reviewed at each reporting point; open incidents carried with an assigned owner and response deadline |
+
+**The criteria apply at two gates, which are distinct:**
+
+- **Phase A gate (entry to Phase B):** all eight criteria apply in full, **except** Redemption (criterion 5), which applies in its Phase A form: at least one **test redemption** completed within the timelines in Section 5. A test redemption is a redemption of a limited, pre-agreed amount, executed through the full procedure — request, verification, funding, payment, and token burn — to prove that the funding source in Section 5.1 works in practice.
+- **Pilot-completion gate (end of Phase B):** all eight criteria apply in full, **including** criterion 5 in its full form: at least one **full redemption cycle** completed within the timelines in Section 5 (see Section 12).
+
+A criterion that is met only in test form at the Phase A gate is not treated as met in full until the pilot-completion gate.
+
+### 2.6 Pilot Stop Conditions
+
+The pilot is halted, suspended, or terminated if any of the following occurs:
+
+1. Title defect: ownership or legal rights of the asset cannot be proven, or an undisclosed encumbrance or ownership claim on the asset is discovered.
+2. Loss of essential insurance: the insurance coverage required by Section 3.1 lapses or is withdrawn and is not replaced.
+3. Registry integrity failure: an unresolved mismatch between the physical asset and the registry record, or registry disruption that cannot be restored within the seven-business-day recovery period in Section 13.2.
+4. Compliance failure: a serious breach of AML/KYC controls, or material fraud affecting the pilot's assets, registry, or participants.
+5. Custodian failure with no successor: the primary custodian defaults or becomes unable to perform, and no successor custodian is appointed under the succession procedure in Section 3.1.
+6. Security incident: a security incident affecting the ownership or transfer of tokens.
+7. Loss of redemption capability: the pilot can no longer execute redemptions in accordance with Section 5. This includes failure of the funding source specified under Section 5.1: if the funding source cannot pay, the redemption timeline does not create a payment guarantee, and the failure is a stop condition under this item.
+8. Legal or regulatory change: a change in law or regulation renders continued operation of the pilot unlawful in the host jurisdiction.
+9. Persistent failure against the success criteria: the pilot persistently fails to meet the criteria in Section 2.5, as recorded in the pilot's periodic reporting.
+10. Regulator order: the national regulator orders the pilot to halt, suspend, or terminate.
+
+Three responses are distinguished, in escalating order: (a) Halt new trading: new trades are suspended while redemption rights, reporting, and other pilot operations continue. (b) Suspend pilot operations: pilot operations are suspended pending correction of the cause, with participants' rights preserved throughout. (c) Terminate the pilot: the pilot is closed under an exit plan that settles participants' rights — redemption of all outstanding tokens, return of escrow balances, and final reporting.
+
+The escalation logic is: degrade (the soft-failure responses in Section 13) → suspend → terminate, consistent with the Emergency Continuity Protocol in Section 8.2. The national regulator decides which response applies, acting within its statutory powers; termination under (c) requires an approved exit plan before it takes effect.
+
+### 2.7 Independent Pilot Evaluation
+
+The pilot's final report must be reviewed by an independent evaluator appointed by the national regulator, not by the implementer of the pilot. The evaluator assesses whether the final report fairly presents the pilot's results against the pilot success criteria in Section 2.5. Successful Adoption (see Key Definitions) requires the evaluator's confirmation that the final report fairly presents its results. The evaluator's appointment, scope, and independence from the pilot's implementer and participants are set out in the Implementation Agreement.
+
+---
+
+## 3. Four-Layer Architecture
+
+### 3.1 Off-Chain Asset Layer
+
+- Assets are held by a licensed primary custodian (the direct physical custodian of the asset), subject to Independent Custody Oversight — independent verification and oversight of the primary custodian's actions, performed by a party independent of the primary custodian; the precise division of responsibilities is set out in each pilot's custody agreement.
+- Custodian succession: if the primary custodian becomes insolvent, loses its licence, or is otherwise unable to perform, the national regulator appoints a successor custodian; the outgoing custodian transfers custody in an orderly manner under the regulator's supervision, and the Independent Custody Oversight verifies the transfer and the condition of the asset. The succession procedure is set out in each pilot's custody agreement (see Operational Companion, Section 3.1).
+- Independent valuation: for assets exceeding USD 10 million, at least two independent appraisers are required. A discrepancy exceeding 5% triggers a third appraiser, with the final value set as the weighted average of the two closest appraisals.
+- Full disclosure of legal status, liabilities, and environmental obligations.
+- **Damage Compensation Reserve Fund (pilot-specific): risk-based minimum.** The parties are required to open an escrow account, held with a third party and supervised by the regulatory authority, to compensate for losses arising from custodian default or operational disruption — not ordinary market price fluctuations, nor the physical loss of the asset, both of which are addressed separately below. The fund is governed by the following rules:
+  - **The 0.5% flat rate is retired as the sole rule.** Version 2.2 set the pilot escrow at 0.5% of the value of the tokenized assets. That figure is retained only as a **pilot floor**: the fund must hold at least 0.5% of the value of the tokenized assets at all times. It is not, by itself, a sufficient reserve for every asset.
+  - **Risk-based add-on.** On top of the 0.5% floor, the national regulator sets a **risk add-on** for each pilot, in writing, before issuance, based on: (i) asset class and its valuation uncertainty; (ii) custodian concentration (including whether a single custodian holds the whole of a pilot asset's value); (iii) valuation uncertainty, including the spread between independent appraisals; and (iv) the operational history of the custodian, platform, and registry. The regulator states the resulting total figure — floor plus add-on — and the reasons for it, in writing, before issuance. The figure is set per pilot, not by a fixed formula in this Framework, because the relevant risks differ by asset and jurisdiction.
+  - **The EU Deposit Guarantee Directive analogy is deleted.** Version 2.2 justified the 0.5% figure by reference to Directive 2014/49/EU (the EU Deposit Guarantee Schemes Directive), Article 10. That analogy is withdrawn: it is not comparable. Bank deposits are standardised monetary claims against a bank, held in a diversified, supervised banking system; a tokenized real-world asset is a claim linked to a specific physical asset, exposed to custody risk, valuation risk, and legal risk that have no counterpart in a deposit guarantee scheme. The Directive is not cited as a benchmark or justification for any figure in this Framework, and it does not govern this Framework.
+  - **Per-claim cap and aggregate cap.** Each pilot's fund rules must state, before issuance: a per-claim cap (the maximum payable on any single claim) and an aggregate cap (the maximum payable in total for the pilot). Claims are paid only up to the loss actually suffered and only up to the balance available in the fund.
+  - **Replenishment.** If the fund is drawn upon, it must be replenished to its required level within **90 days** of the draw. This 90-day period is a **proposed pilot requirement set by the national regulator** in the pilot's fund rules, not a rule of law; the regulator states it in writing before issuance and may set a shorter period.
+  - **Annual stress test.** The fund is stress-tested at least annually against the loss scenarios for the asset classes in operation, and the results are reported to the national regulator.
+  - **Annual public reporting.** The balance of the fund, the claims paid, and the stress-test outcome are reported publicly at least annually.
+  - **Ultimate backstop: none.** The fund is capped at its balance. The government does not guarantee the fund, and no emergency national injection or international insurance is promised by this Framework. Physical loss of the asset is covered by the custodian's insurance at full asset value (see below), not by the fund. Custodian default beyond the fund's balance is a loss borne under the insolvency and priority rules in Section 4.4 — that is, under the priority of token holders' claims and the bankruptcy-remoteness arrangements for the tokenized asset — not by any public guarantee.
+  - **Worked example — why 0.5% alone is insufficient.** On the Singapore pilot asset in Section 12 (SGD 2,000,000, approximately USD 1.5 million), 0.5% equals **USD 7,500**. That sum is trivially small against the loss it is meant to cover: a single custodian default, a material operational disruption, or a valuation error on a USD 1.5 million asset would produce losses orders of magnitude larger than USD 7,500. The example shows why the flat rate cannot stand alone: the fund's adequacy depends on the risk add-on, the per-claim and aggregate caps, and the insurance and insolvency arrangements around it, not on the floor figure. The 0.5% floor is a minimum starting point, not a statement that 0.5% is enough.
+  - This ratio is subject to revision during the operational phase, based on the risk assessment of each asset and the determination of the national regulator.
+- **Physical Asset Insurance:** the custodian is required, separately and independently from the Damage Compensation Reserve Fund above, to obtain adequate and valid insurance coverage (against fire, natural disaster, and other risks of physical loss) for the tokenized asset, from a licensed insurance provider. The coverage is at **full asset value**. The cost of this insurance is funded from operational fees, not from the reserve fund described above.
+
+### 3.2 Sovereign Registry Layer
+
+- Supervised by the national authority.
+- Free choice of technology (permissioned DLT, blockchain, or a traditional system).
+- Maximum settlement time of T+2 business days. T+2 is a ceiling, not a promise of speed: near-instant settlement applies only where the host regime permits it (see Section 3.6).
+- Secure API for regulatory access.
+
+### 3.3 Regulated Market Layer
+
+- Trading permitted only on licensed platforms.
+- Automated enforcement of AML/KYC and applicable taxes.
+- Dispute resolution: the exchange and the custodian are required to maintain an internal dispute-resolution mechanism. Complaints are handled at three levels: (1) regulatory complaint handling — complaints about a licensed party are handled by the national regulator under its own procedures, within its statutory powers; (2) alternative dispute resolution — disputes between participants are resolved by the mechanism specified in the Implementation Agreement; (3) judicial or arbitral resolution — disputes over property or contractual rights are decided by the courts or arbitral tribunal specified under Section 9.1. The national regulator is not the final forum for all disputes.
+- The government bears no obligation to provide liquidity.
+- **Identity and AML/KYC — verifiable-attestation model.** Identity data is held **only** by the licensed KYC provider that collected it. The platform and the registry receive only a **verifiable attestation** from that provider — stating that the holder is eligible or not, the holder's jurisdiction, and any applicable limits — and no raw identity data. No raw identity data is included in transaction data. The regulator obtains identity data only through lawful process under the law of the host jurisdiction. This Framework does **not** claim zero-knowledge proofs or any other privacy-enhancing cryptography unless such a mechanism has actually been implemented and independently verified in the pilot concerned; the attestation model above is the requirement, and any stronger claim must be evidenced, not asserted.
+
+### 3.4 Education and Public Trust Layer
+
+- Mandatory investor education program.
+- Funded through transaction fees.
+- Periodic transparency reporting.
+
+**Pilot Disclosure Statement:** before an investor's first purchase, the platform must provide a Pilot Disclosure Statement covering, at minimum: the risks of the pilot; the investor's rights; the limits of redemption (including the anti-run mechanism and the right-vs-liquidity distinction in Section 5 and the funding conditions in Section 5.1); the costs and fees; and the exit conditions (including the stop conditions in Section 2.6). The investor must acknowledge receipt of the statement before the first purchase. A contents outline is set out in the Operational Companion, Section 14.7.
+
+### 3.5 Data Protection and Cybersecurity
+
+The registry, the platform, and the national regulator must each meet the following minimum requirements for the data and systems under their control:
+
+- Role-based access control (RBAC): access to registry and platform systems is granted only to named roles, limited to the functions each role requires.
+- Immutable event logging: all material registry and platform events (issuance, transfer, redemption, access, and administrative changes) are recorded in an event log that cannot be altered or deleted.
+- Key management: cryptographic keys are generated, stored, backed up, and rotated under documented procedures, with access limited to authorized personnel.
+- Backup and recovery: registry and platform data are backed up regularly and can be restored within the recovery period in Section 13.2.
+- Separation of identity data from transaction data: personal identity data collected for AML/KYC purposes is stored separately from transaction data, and access to identity data is restricted to the personnel who require it. This separation is implemented through the verifiable-attestation model in Section 3.3: identity data is held only by the licensed KYC provider, and the platform and registry hold only attestations.
+- Security incident reporting: any security incident affecting the registry or the platform is reported to the national regulator without undue delay, together with the measures taken in response.
+- Independent security review before go-live: before the pilot begins trading, the registry and platform systems undergo an independent security review; the review's findings are reported to the national regulator.
+
+Responsibility is assigned as follows: the licensed registry is responsible for the registry's access control, event logging, key management, backup, and incident reporting; the licensed platform is responsible for the same for its own systems and for the separation of identity data it holds; the national regulator receives incident reports and the pre-go-live security review, and may require remediation before trading begins. This section sets minimum requirements only; it does not prescribe cryptographic algorithms or a full technical architecture. Operational detail is set out in the Operational Companion, Section 4.1.
+
+### 3.6 Token-Native Minimum
+
+Where this Framework's tokenization is implemented on a token-native system, the registry must provide, as a minimum:
+
+1. **The registry as authoritative record:** the registry is the single authoritative record of who holds which tokens, and of the rights attached to them; no parallel record kept by a platform or custodian overrides it.
+2. **Fractional transfer:** tokens representing a fraction of an asset can be transferred in that fraction, without requiring the whole asset to change hands.
+3. **Programmable transfer restrictions enforced at the registry:** transfer restrictions (for example, eligibility, jurisdiction, or holding limits) are enforced by the registry itself at the point of transfer, not merely by platform policy after the event.
+4. **Immutable audit log:** every issuance, transfer, redemption, and administrative change is recorded in an audit log that cannot be altered or deleted.
+5. **Supervisory API:** the national regulator has live access to registry data through a secure supervisory API.
+
+**Honest statement of distinct value.** Where a traditional centralised system is used instead of a token-native one, the distinct value of tokenization under this Framework, as compared with classic securitisation, is **fractional ownership, auditability, and registry discipline** — the ability to hold and transfer small fractions of a specific asset, with a complete, immutable audit trail and a single authoritative registry. It is **not** settlement speed: T+2 is a ceiling that applies in either case, and near-instant settlement is available only where the host regime permits it. No claim is made in this Framework that tokenization on a traditional system settles faster than classic securitisation.
+
+---
+
+## 4. Token Legal Model
+
+### 4.1 Fungible Token (FT)
+
+| Feature | Description |
+|---|---|
+| Suitability | Standardized, transferable, and divisible assets |
+| Example | Gold, warehoused commodities, divisible real estate |
+| Gradual purchase | Permitted (e.g., 1,000 tokens = 100% ownership of an asset) |
+| Redemption | Cash or physical delivery (optional) |
+| Currency | The official currency of the issuing country |
+
+**"Gradual Ownership" Model:** once an investor reaches 100% token ownership, they may obtain formal title to the asset or sell their tokens. Note — Legal Mechanism: the transfer of formal title upon reaching 100% of the tokens is a design intent, not an automatic effect of holding tokens; it requires a legal mechanism recognized under the law of the host jurisdiction (for example, a contractual or trust-based entitlement, registration, or delivery against a warehouse receipt, depending on the asset type), to be defined and confirmed with local counsel before the relevant activities begin.
+
+**Note — Fixed Token Supply:** the total number of tokens issued for a given asset is set at issuance and remains fixed thereafter; it does not vary with price fluctuations, including inflation. Under inflationary conditions, the value of each token — not its quantity — rises in line with the updated valuation of the underlying asset, and an investor who purchased tokens prior to a price increase benefits from that appreciation. The issuer is not permitted to increase the token count for a given asset in order to "hold constant" the nominal price per token, as doing so would unfairly dilute the ownership share of existing holders (dilution). The sole permitted exception is a Token Split applied equally to all existing holders (analogous to a stock split), under which no holder's proportional ownership changes. The issuance of additional tokens for sale to new investors, beyond 100% of the value of the underlying asset, is prohibited under all circumstances; any new asset (such as an additional unit from the same producer) must be tokenized independently, as an entirely separate and distinct token pool.
+
+**Co-Ownership Deed (mandatory for residential and fractional assets).** For any residential asset, and for any asset tokenized on a fractional basis, a per-asset **Co-Ownership Deed** must be executed and confirmed by local counsel **before issuance**. The deed must cover, at minimum: (a) maintenance and service charges, and who bears them; (b) tax on each transfer of tokens; (c) use and occupation rights, including who may occupy the asset and on what terms; (d) holder death and inheritance, including how tokens pass on death; (e) holder bankruptcy and intermediary bankruptcy, including the treatment of the holder's tokens; (f) co-owner disputes, including the forum and procedure for resolving them; and (g) exit, including how a holder sells or redeems out of the co-ownership. No residential or fractional asset may be issued without a Co-Ownership Deed on file.
+
+**Limits, stated honestly.** Gradual ownership of housing does not remove the practical difficulties of shared ownership: maintenance and service charges continue to fall due, tax arises on each transfer, occupation rights must be agreed among co-owners, and a holder's death, bankruptcy, or dispute with co-owners can delay or complicate exit. The Co-Ownership Deed addresses these matters in writing; it does not eliminate them. Where local law does not permit the deed's arrangements, the asset must not be tokenized on a fractional basis in that jurisdiction.
+
+**Housing gradual ownership — phasing.** Gradual ownership of housing is restricted to **Phase B and the operational phase only**. It is **not** permitted in Phase A. Phase A tests the mechanism on a non-residential asset (see Section 12); housing is introduced only after Phase A has succeeded against the Phase A gate criteria in Section 2.5.
+
+**Social Benefit of Gradual Ownership:** this model is of particular importance for assets that are typically beyond the financial reach of low-income individuals, such as residential units. An adopting government may delegate the authority to select and designate eligible assets (such as residential units within a defined area) to a relevant implementing body (such as the municipality of that area); this implementing body operates under the supervision of the same national authority referred to in Section 3.2. In such cases, an individual with limited income may, over time — whether in the short or long term — acquire a growing share of that property through the gradual purchase of tokens, ultimately obtaining formal ownership upon reaching 100% of that unit's tokens; an opportunity that is effectively unavailable to such individuals through traditional property-purchase methods, which typically require large loans or a lump-sum down payment. This benefit is subject to the Co-Ownership Deed and phasing requirements above, and to confirmation under local law.
+
+### 4.2 Non-Fungible Token (NFT)
+
+| Feature | Description |
+|---|---|
+| Suitability | Unique, physically indivisible assets (the underlying asset cannot be split into smaller parts; this does not restrict the NFT itself, which remains fully transferable as a whole — it can still be bought, sold, or redeemed in its entirety) |
+| Example | Land, factories, large-scale infrastructure |
+| Gradual purchase | Not applicable — each token = 100% of the asset |
+| Redemption | Primarily cash, or through dividend distribution |
+
+### 4.3 Principle of Currency Neutrality
+
+All payments and valuations are conducted in the official currency of the host country. The US dollar (USD) serves solely as a reference unit for international reporting.
+
+### 4.4 Legal Rights and Asset-Linkage Model
+
+For each tokenized asset, the legal relationship between the token and the asset is defined by a five-party model:
+
+1. Legal owner: the party holding legal title to the underlying asset under the law of the host jurisdiction.
+2. Token holder: the party holding the tokens, whose rights are those specified in the issuance terms and in this Framework.
+3. Issuer: the party issuing the tokens, responsible for the issuance terms and for the accuracy of the asset information disclosed at issuance.
+4. Custodian: the licensed primary custodian holding the asset, subject to Independent Custody Oversight (Section 3.1).
+5. Insolvency protection: the arrangements protecting token holders if the issuer or the custodian becomes insolvent, including the priority of token holders' claims and the bankruptcy-remoteness of the tokenized asset from the issuer's and custodian's own estates, consistent with the Operational Companion, Section 8.1, item 2.
+
+The token holder's right is one of three kinds, and each pilot must state which kind applies to each asset:
+
+- **Direct ownership share:** the token represents a share in the ownership of the asset itself;
+- **Contractual right:** the token represents a contractual entitlement against the issuer or another identified party, exercisable in accordance with the issuance terms; or
+- **Financial claim:** the token represents a financial claim, such as a claim to the proceeds of the asset or to distributions derived from it.
+
+This classification must be confirmed in the host jurisdiction and is not a universal legal classification: whether a token can carry a direct ownership share, a contractual right, or a financial claim depends on the law of the host jurisdiction, and the classification must be confirmed with licensed local counsel before issuance. This model is consistent with the UNIDROIT Principles on Digital Assets and Private Law (2023) and with the honest scoping of property rights in Section 10.2.
+
+---
+
+## 5. Redemption Mechanism
+
+- The redemption request is fully digital.
+- Transparent timeline: a maximum of 10 business days for FTs and 45 days for NFTs. These timelines are **maximums, conditional** on the funding source specified under Section 5.1 being available and having been pre-tested. They are not a promise that funds will be available, and they do not create a payment guarantee.
+- Anti-run mechanism: queuing and temporary liquidity limits during a crisis.
+- Temporary suspension by the regulator, subject to regular reporting.
+- Preservation of redemption rights under emergency conditions: even during a trading halt (Section 8.2), investors' redemption rights remain legally in force; their execution follows the defined continuity procedure, subject to applicable law and asset safety. This is not a guarantee of market price or liquidity.
+- A dispute-resolution mechanism between the investor and the exchange or custodian is available, following the three levels set out in Section 3.3 (regulatory complaint handling, alternative dispute resolution, judicial or arbitral resolution).
+
+**Per-pilot redemption specification (mandatory).** Each pilot must specify the following before issuance; the pilot may not begin trading until the specification is complete:
+
+| Item | Each pilot must specify |
+|---|---|
+| Redemption Obligor | The party obliged to pay on redemption (for example, the issuer or a designated redemption agent), named in the issuance terms |
+| Funding Source | The source of redemption funds (for example, sale of the asset, issuer reserves, or a redemption facility), identified in advance — see Section 5.1 |
+| Liquidity Buffer / Standby Facility | The buffer or facility named under Section 5.1, with its amount or formula stated — never "to be decided" |
+| Liquidity Backstop | The designated backstop role named under Section 5.1 (redemption facility, standby buyer, or liquidator), named in the issuance terms — never the government |
+| Redemption Queue | The order and priority of redemption requests when demand exceeds available liquidity |
+| Payment Failure | What happens if the obligor fails to pay on time: notice, cure period, escalation, and interaction with the compensation fund — see Section 5.1 |
+| Physical Delivery | Whether physical delivery is offered, for which assets, and on what terms (see Section 4.1 and Operational Companion, Section 5.4) |
+| Dispute Process | How redemption disputes are handled (see Section 3.3) |
+
+A guaranteed redemption right is not guaranteed liquidity: the right to redeem is legally in force at all times, but payment depends on the funding source and on available liquidity; the anti-run mechanism and the redemption queue manage the timing of payment, not the existence of the right. Nothing in this section obliges the government to fund redemptions.
+
+### 5.1 Redemption Liquidity Requirement
+
+The timelines in Section 5 (10 business days for FTs, 45 days for NFTs) are maximums that apply **only** where the following conditions are met. Each pilot must satisfy all of them before issuance, and the pilot may not begin trading until they are satisfied:
+
+1. **Redemption obligor named.** The party obliged to pay on redemption is named in the issuance terms.
+2. **Funding source pre-agreed and pre-tested.** The source of redemption funds is agreed in writing before issuance and tested before go-live — that is, a test redemption is executed through the full procedure, from request to payment, using the actual funding source, and the test is recorded. The funding source is re-tested at each reporting point.
+3. **Liquidity buffer or standby facility named, with amount or formula.** Each pilot must name a liquidity buffer or standby facility, and state its amount or the formula by which its amount is determined. The amount or formula must be stated in the issuance terms. It must never be left as "to be decided".
+4. **Liquidity test before go-live and at each reporting point.** Liquidity is tested before go-live and again at each reporting point, against the redemption demand the pilot could reasonably face, and the results are recorded in the pilot's reporting.
+5. **Redemption queue published.** The order and priority of redemption requests when demand exceeds available liquidity is published before issuance, and is applied as published.
+6. **Payment-failure cure and escalation.** If the obligor fails to pay on time, the following apply in order: (a) notice to the affected holder without undue delay; (b) a cure period stated in the issuance terms; (c) escalation to the national regulator if the cure period expires without payment; and (d) interaction with the Damage Compensation Reserve Fund under Section 3.1, within that fund's caps.
+7. **Designated liquidity backstop.** Each pilot must name a designated liquidity backstop in the issuance terms — a redemption facility, a standby buyer, or a liquidator — that stands behind the funding source. The backstop is a named party or facility within the pilot's own arrangements. **It is never the government.** The government does not fund redemptions, under any circumstances, and no provision of this Framework should be read as imposing such an obligation.
+8. **Failure of the funding source is a stop condition.** If the funding source cannot pay, the redemption timeline does **not** create a payment guarantee. The failure is a stop condition under Section 2.6, item 7 (loss of redemption capability), and the pilot is halted, suspended, or terminated in accordance with that section. The holder's right to redeem remains legally in force; what has failed is the funding, not the right.
+
+**Right versus liquidity, restated.** The distinction is fundamental to this Framework: the *right* to redeem is a legal right that remains in force at all times; *liquidity* — the availability of funds to pay on redemption at a given moment — is a separate, practical matter that depends on the funding source, the buffer, and the backstop named above. A pilot that promises the timeline without the funding behind it promises what it cannot deliver. Section 5.1 exists to prevent that.
+
+---
+
+## 6. Attribution and License
+
+### 6.1 License
+
+This Framework is released under the Creative Commons Attribution 4.0 International License (CC BY 4.0). Under this license, anyone is free to:
+
+- **Share** — copy and redistribute this Framework in any medium or format; and
+- **Adapt** — remix, transform, and build upon this Framework for any purpose, including commercial purposes.
+
+No fee is payable for any use, and no permission or approval need be sought from the author. To view a copy of the license, visit https://creativecommons.org/licenses/by/4.0/.
+
+### 6.2 Attribution
+
+Every use, reproduction, distribution, and adaptation of this Framework must give appropriate credit to the author as follows:
+
+> RWA Tokenization Framework — Founder and Principal Architect: Amirhossein Gorbaniyan
+
+Attribution must include the author's name, a link to this Framework, and a link to the CC BY 4.0 license, and must indicate if changes were made. Under CC BY 4.0, this attribution requirement applies to every reuse and derivative of this Framework, and it is the mechanism by which the author's name remains attached to this Framework permanently, unless the author himself requests its removal from a particular version under Section 6.6. Attribution may not suggest that the author endorses any particular use or adopter.
+
+### 6.3 Name
+
+The official name of this Framework is "RWA Tokenization Framework — Founder: Amirhossein Gorbaniyan". Adaptations and derivatives must not present themselves as the original Framework, and must not use the author's name in a way that implies endorsement.
+
+### 6.4 Identity of the Author
+
+The author's identity is public from the date of this release. No staged or delayed disclosure mechanism applies.
+
+### 6.5 No Additional Restrictions
+
+No adopter, distributor, or other party may impose additional legal terms or technological measures that restrict others from exercising the rights granted under CC BY 4.0.
+
+### 6.6 Modified Versions, Endorsement, and Misuse
+
+CC BY 4.0 permits adaptation, including for commercial purposes, and the author cannot revoke the license for copies already shared under it. The following conditions protect the integrity of this Framework and the author's name:
+
+- **Modified versions must be marked as modified.** Any adaptation or derivative must state clearly that it has been modified, describe the nature of the changes, and must not present itself as the original Framework (see Section 6.3).
+- **No endorsement.** Nothing in this license permits any person to state or imply that the author endorses, sponsors, or approves any particular use, adopter, product, or service.
+- **Removal of attribution.** At the author's request, any person sharing this Framework or an adaptation of it must remove the attribution information required by Section 6.2, to the extent reasonably practicable (CC BY 4.0, Section 3(a)(3)). The author may make such a request where, in his judgment, the attribution associates his name with a use he considers a misuse of this Framework, including any fraudulent or deceptive use.
+- **No responsibility for modified versions.** The author bears no responsibility for any adaptation, derivative, or other modified version of this Framework, or for any use made of such a version by any party. The canonical version of this Framework is the version published by the author; any other version speaks for its own publisher alone.
+- **Unlawful use.** Nothing in this license authorizes any unlawful use of this Framework, including fraud. This license grants copyright permissions only; it does not authorize, excuse, or shield any unlawful act.
+
+The removal right in this section is the sole exception to the permanent attribution stated in the Preface, Section 6.2, and the Concluding Note.
+
+---
+
+## 7. Governance
+
+### 7.1 Governance of Adoption
+
+- Copyright in this document is held by the author; the document is licensed to the public under CC BY 4.0 (Section 6).
+- Technical and regulatory governance of each adoption rests entirely with the adopting government.
+- Amendments to the Framework as implemented within a jurisdiction are decided solely by the adopting government and its Implementation Partners; no approval from the author is required.
+- Executive responsibility rests entirely with the custodians, registrars, markets, and independent regulators.
+
+### 7.2 Role and Responsibility of the Author
+
+1. Amirhossein Gorbaniyan is solely the "conceptual designer" of this Framework.
+2. He bears no executive, regulatory, financial, or advisory responsibility in any adoption process.
+3. Any technical assistance shall be provided solely under a "separate written agreement," on a temporary basis and in exchange for a defined professional fee.
+
+**Note — Scope of Responsibility (As-Is):** this Framework is provided as a conceptual standard "as-is." Responsibility for the originality and internal consistency of Version 2.3 as published rests with the author. Ultimate responsibility for review, alignment with local law, obtaining licenses, and operational implementation rests entirely with the adopting government and its licensed Implementation Partners. The author makes no warranties regarding the Framework's suitability for any particular jurisdiction or purpose, and bears no liability for decisions taken by adopters.
+
+### 7.3 Future Community Governance (Optional)
+
+Adopting governments may, at their discretion and by mutual agreement, establish an independent Foundation or similar body to steward the Framework as a community-governed standard. Any such body:
+
+- would be established in a Neutral Jurisdiction and funded solely by the contributions of its members, each in its own official currency;
+- would decide its own governance, membership, and funding arrangements;
+- would have no obligation of any kind to the author beyond the attribution requirement in Section 6.
+
+The establishment of such a body is optional. The Framework's availability and usability do not depend on it. Future governance of the standard is a matter for its adopters to decide.
+
+**Status of this section — suggested, not mandatory.** The Foundation is a suggested clause, not a mandatory one: each adopting government decides for itself whether to implement it. There is no membership threshold for establishing a Foundation — no minimum number of adopting governments is required, and adopters may establish one whenever they judge it useful, or never. Every provision concerning the Foundation, in this Framework and in the Operational Companion, is a proposal: adopting governments may change any of these clauses freely when establishing a Foundation, or adopt a different governance arrangement entirely. If no Foundation is ever established, everything remains as it is — the Framework continues to operate unchanged, governed by its adopters under Section 7.1.
+
+### 7.4 Operational Detail and Suggested Future Provisions
+
+All sixteen items below are developed in the Operational Companion, **Version 2.3**, published together with this Framework (see the coverage map in the Companion's preface, which states the Companion section covering each item). Items 1–13 are developed as before; item 14 is developed in Companion Section 11.5, item 15 in Companion Section 5.5, and item 16 in Companion Section 16.
+
+| No. | Provision |
+|---|---|
+| 1 | Damage Compensation Reserve Fund (full version) |
+| 2 | Detailed Risk Matrix |
+| 3 | Long-Term Governance Transition |
+| 4 | Full Comparative Examples |
+| 5 | Full Implementation Roadmap |
+| 6 | Full Governance Memorandum |
+| 7 | Special Circumstances Guide |
+| 8 | Full Simulation |
+| 9 | Force Majeure — Extended Version |
+| 10 | Severability — Extended Version |
+| 11 | Mechanism for Submitting Development Proposals |
+| 12 | Emergency Continuity Protocol — Extended Version |
+| 13 | Global Transparency Ledger Mechanism |
+| 14 | Graduated Hardship Extension for Fixed Terms Under Special Circumstances |
+| 15 | Individual-Initiated Tokenization Mechanism, for the purpose of generating long-term income, including consent requirements, valuation, and gradual or full sale models |
+| 16 | A second, lighter-weight layer of this document for companies and manufacturers (distinct from the sovereign-governance layer for governments), reconciled with the actual findings of pilot-phase reporting |
+
+### 7.5 Pilot Governance Matrix (RACI)
+
+The matrix below assigns responsibility for the principal pilot activities. R = Responsible (does the work), A = Accountable (owns the outcome), C = Consulted, I = Informed.
+
+| Activity | Responsible | Accountable | Consulted | Informed |
+|---|---|---|---|---|
+| Asset custody | Licensed custodian | Licensed custodian | Independent Custody Oversight | National regulator, adopting government |
+| Independent valuation | Independent appraisers | Independent appraisers | Licensed custodian | National regulator, adopting government |
+| Registry operation and issuance | Licensed registry | Licensed registry | Implementation Partner | National regulator, adopting government |
+| Market operation and trading | Licensed platform | Licensed platform | Licensed registry | National regulator, adopting government |
+| Supervision and enforcement | National regulator | National regulator | Adopting government | Licensed platform, licensed registry, licensed custodian |
+| Investor education | Licensed platform | Licensed platform | National regulator | Adopting government |
+| Redemption execution | Redemption obligor (issuer or designated redemption agent) | Redemption obligor | Licensed registry, licensed custodian | National regulator, adopting government |
+| Pilot evaluation | Independent evaluator | Independent evaluator | National regulator | Adopting government, Implementation Partner |
+
+Operational accountability rests with the licensed operator performing each activity; the national regulator supervises, may intervene, and is Accountable only for supervision and enforcement and for regulatory decisions (including pilot approval and the stop decisions in Section 2.6).
+
+This matrix covers pilot governance only; the operational responsibility matrix is in the Operational Companion, Section 7.1.
+
+---
+
+## 8. Force Majeure and Emergency Continuity Protocol
+
+### 8.1 Force Majeure
+
+In the event of war, sanctions, natural disaster, widespread internet disruption, or a legal or regulatory change that renders continued performance of a material obligation under this Framework impossible or unlawful, all executive obligations shall be suspended for up to 12 months. Thereafter, the parties shall have the right to withdraw without penalty.
+
+### 8.2 Emergency Continuity Protocol
+
+In the event of a fundamental failure of the governance arrangements underpinning an adoption, an automatic "Investor Protection" mode is activated to safeguard investor rights:
+
+1. **Trading Halt:** new trading is suspended for a maximum of 72 hours.
+2. **Interim Administration:** an Interim Trustee is appointed as set out below. This Interim Trustee role is a limited and temporary operational duty intended to protect investor rights over a short-term window, and does not transfer the price or liquidity risk of the tokenized assets to the host government. The government does not fund redemptions (Section 5.1).
+3. **Interim Legal Framework:** all rights and obligations remain governed by the last valid version prior to the deviation.
+4. **Review and Revision of the Standard:** the adopting governments shall arrange for the standard to be reviewed and, where necessary, revised within a reasonable period (target: 9 months), by the Implementation Partners or another qualified party.
+5. **Preservation of Redemption Rights:** investors' redemption rights remain legally in force throughout this period and are not suspended; their execution follows the continuity procedure, subject to applicable law and asset safety.
+
+**The Interim Trustee — defined in writing.** The following terms govern the Interim Trustee, and must be recorded in writing in the Implementation Agreement before the pilot begins:
+
+- **Appointment.** The Interim Trustee is appointed by the national regulator, from a person or institution named in advance in the Implementation Agreement, or, if no such person is available, by the adopting governments in consultation with one another. The appointment is recorded in writing, with the Trustee's name, the date of appointment, and the trigger for the appointment.
+- **Mandate.** The Interim Trustee's mandate is limited to: (a) preserving the registry and its records; (b) appointing a successor custodian where the primary custodian cannot perform; (c) executing redemptions in accordance with the published redemption queue (Section 5.1), using only the funding available under the pilot's own arrangements; and (d) communicating with token holders and the regulator about the state of the pilot, the halt, and the steps being taken.
+- **Limits.** The Interim Trustee may not: issue new tokens; transfer price risk or liquidity risk to the government or to any other party; or commit the government to fund redemptions. The Trustee's acts are confined to preservation and orderly continuity.
+- **Funding.** The Interim Trustee is funded from the pilot's escrow and from transaction fees, up to a cap stated in writing in the Implementation Agreement before the pilot begins. All expenditure is accounted for, and the accounts are reported to the national regulator.
+- **Liability.** The Interim Trustee is liable only for acts performed otherwise than in good faith. Liability is retained for wilful misconduct and gross negligence; the Trustee is not liable for loss arising from acts performed in good faith within its mandate.
+- **Expiry.** The Interim Trustee's term expires **90 days** after appointment, renewable once by the national regulator for a further period stated in writing. This 90-day term is a **proposed pilot requirement set by the national regulator**, not a rule of law. On expiry, the Trustee hands over to the successor arrangements determined by the regulator.
+- **Public report.** On expiry of the term, or on the end of the emergency if sooner, the Interim Trustee publishes a public report on its actions, the state of the registry and custody, the redemptions executed, and the expenditure incurred.
+
+---
+
+## 9. Severability
+
+Should any provision of this Framework be invalidated by a competent authority, the remaining provisions shall continue in full force. The parties are required to draft a replacement provision that most closely achieves the original intent.
+
+### 9.1 Governing Law and Dispute Resolution
+
+This Framework makes no prescription as to governing law or dispute resolution. The parties to each Implementation Agreement should specify, by mutual agreement, the governing law and the forum for resolving disputes arising under that agreement.
+
+---
+
+## 10. Institutional Adoptability and Global Alignment
+
+This document is a technical-legal draft; final alignment of each provision with the specific laws of each country is, per Section 7.2, the responsibility of the adopting government and its local Implementation Partner. The survey below reflects regulations as of 22 November 2026; statuses and dates must be confirmed with licensed local counsel before any activity begins. Throughout this section, enacted law, proposals, and pilots are distinguished: a proposal or a pilot is not law.
+
+### 10.1 Tokenised securities under existing law
+
+The minimal-legislative-change design (Section 1, objective 2) rests on a consensus observed in every jurisdiction surveyed: a tokenised security is treated as the same security under existing securities law — MiFID II in the European Union, the Securities Act in the United States, the Financial Instruments and Exchange Act in Japan, the Securities and Futures Act in Singapore — and tokenisation does not by itself create a new category of instrument. Adopters should therefore begin by classifying each token under the securities law already in force in the host jurisdiction, and treat the three areas in Section 10.2 as the only points at which new legislation may genuinely be required. **This is a claim about the pilot, conducted under existing securities law or within a sandbox. It is not a claim about operational scale** (see Section 10.2).
+
+### 10.2 Areas that may require new legislation — gating items for scale
+
+Three areas may genuinely require new legislation in some jurisdictions, and this Framework does not assume otherwise. For operational scale — as opposed to a pilot — these three areas are **gating items**: scale cannot proceed until each has been resolved under the law of the host jurisdiction.
+
+(a) **Property rights in tokens.** Whether a token can be the object of property rights is not settled everywhere: the United Kingdom required a statute (the Property (Digital Assets etc) Act 2025), and the UNIDROIT Principles on Digital Assets and Private Law are non-binding unless enacted domestically. Adopters must confirm the position under local law, including whether operational control of a token perfects a security right.
+
+(b) **Stablecoin issuance.** Stablecoin issuance is now a licensed activity wherever it is regulated (Hong Kong, the United States, the European Union, the United Arab Emirates). Any settlement stablecoin used under this Framework must be issued by, or routed through, a licensed issuer in the relevant jurisdiction; it is not an unregulated design choice.
+
+(c) **DLT market infrastructure at scale.** DLT trading and settlement of securities at scale remains pilot- or sandbox-only in every major jurisdiction surveyed (the EU DLT Pilot Regime, the UK Digital Securities Sandbox); permanent uncapped regimes do not yet exist. Adopters planning market infrastructure beyond a pilot should expect to operate within a pilot or sandbox, or to await legislation.
+
+### 10.3 Jurisdictional alignment
+
+| Jurisdiction | Instrument | Status (as of 22 Nov 2026) | Relevance to this Framework |
+|---|---|---|---|
+| European Union | MiCA, Regulation (EU) 2023/1114 | Enacted; fully in force; CASP transitional period ended 1 Jul 2026 | Covers crypto-assets and stablecoins; tokenised securities fall under MiFID II, not MiCA |
+| European Union | DLT Pilot Regime, Regulation (EU) 2022/858 | Enacted pilot, live since 23 Mar 2023; reform proposed 4 Dec 2025, Council position 9 Oct 2026 — pending, not law | DLT trading and settlement of tokenised financial instruments |
+| Singapore | Securities and Futures Act; MAS Project Guardian | Securities and Futures Act in force (operative statute); Guardian Tokenised Collateral Framework v1.0, 19 Nov 2026 (industry framework, not law) | Tokenised capital markets products remain under the Securities and Futures Act; Guardian outputs inform collateral and custody design |
+| Hong Kong | Stablecoins Ordinance, Cap. 656 | Enacted; in force 1 Aug 2025; first issuer licences granted Apr 2026 | Stablecoin issuance is a licensed activity |
+| Hong Kong | Project Ensemble / EnsembleTX | Pilot; real-value 24/7 settlement in tokenised central bank money since 2 Nov 2026 | Tokenised deposits and settlement |
+| United States | GENIUS Act | Enacted 18 Jul 2025; effective 18 Jan 2027; OCC final rule 21 Oct 2026 | Payment stablecoins only |
+| United States | SEC/CFTC Joint Interpretation (17 Mar 2026); proposed Regulation Crypto Assets (18 Aug 2026) | Guidance issued; proposed rule, not final | Five-part crypto-asset taxonomy; tailored offering regime that expressly does not cover tokenised securities, which remain ordinary securities under existing law |
+| United Kingdom | Property (Digital Assets etc) Act 2025 | Enacted; Royal Assent 2 Dec 2025 | Statutory model for property rights in tokens (a third category of personal property) |
+| United Kingdom | Digital Securities Sandbox (SI 2023/1398) | Enacted pilot; in force 8 Jan 2024 – 8 Jan 2029 | DLT issuance, trading, and settlement of securities; DIGIT gilt pilot live |
+| UAE / Dubai | DLD Real Estate Tokenisation Project | Pilot; Phase II secondary-market resale from 20 Feb 2026 | Government-run, registry-linked fractional title tokens |
+| UAE | VARA ARVA guidance (9 Apr 2026); CMA Decision No. 4/R.M/2026 (13 Feb 2026) | Guidance; federal framework in force | Asset-referenced virtual assets; federal licensing including tokenised RWAs |
+| Japan | Financial Instruments and Exchange Act / Payment Services Act, Law No. 64 of 2026 | Enacted 15 Jul 2026; main provisions by Cabinet Order within one year of promulgation | Security tokens under the FIEA since 2020; crypto trading moves into the FIEA |
+| South Korea | Electronic Registration Act and Capital Markets Act amendments | Enacted; effective 4 Feb 2027 | Security tokens recognised as electronic securities |
+| International | UNIDROIT Principles on Digital Assets and Private Law (DAPL) | Adopted May 2023; soft law, non-binding | Private-law anchor for token property rights; needs domestic enactment |
+| International | IOSCO tokenization reports | Final Report, Nov 2025; Monitoring Report, 18 Nov 2026 | Non-binding guidance; "same activities, same risks, same regulatory outcomes" |
+| International | BIS Projects Promissa (report 23 Apr 2025) and Helvetia | Pilots and reports; concluded or exploratory | Tokenised promissory notes; settlement of tokenised assets in central bank money |
+
+Note: the United States CLARITY Act (H.R. 3633) is deliberately not cited above: the Senate rejected cloture on the motion to proceed on 15 September 2026, and it is not law.
+
+### 10.4 Regulatory Change Log
+
+Each pilot must maintain a regulatory change log recording, for each relevant change in law or regulation: the date of the change, the law or rule changed, the official source of the change, and the impact of the change on the pilot. The log is reviewed at each periodic reporting point. A template for the log is set out in the Operational Companion, Section 8.4.
+
+---
+
+## 11. Benefits of Adoption for Governments
+
+Adoption of this Framework by a government or national authority offers specific, tangible advantages over designing a domestic framework from scratch. The benefits below are stated in qualified terms: this Framework is a ready-made draft that still requires local legal review and adaptation, and its advantages depend on that review and on the pilot's results.
+
+- **Time and cost savings:** designing, testing, and deploying a regulatory and technical framework for RWA is typically a lengthy and costly process. This Framework offers a ready-made starting point — a complete draft framework — that still requires local legal review and adaptation by qualified partners (Section 10). The saving is in drafting time, not in the need for review.
+- **Reduced regulatory risk:** anticipated compatibility with the international regimes surveyed in Section 10 reduces the risk of deviating from globally accepted practices. Compatibility is anticipated, not guaranteed, and must be confirmed under local law.
+- **Reduced specialist burden:** governments need not design a framework from scratch; they still need licensed local counsel and qualified Implementation Partners (Section 10), but their resources go to oversight and enforcement rather than to drafting the framework itself.
+- **Preservation of absolute sovereignty:** all technical, regulatory, and executive decisions remain entirely within the adopting government's authority.
+- **Direct price and liquidity risk does not rest with the government;** remaining operational risks (including the Interim Trustee role under Section 8.2) are limited, temporary, and predefined. The government does not fund redemptions and does not guarantee the Damage Compensation Reserve Fund.
+- **No license cost:** the Framework is free to use under CC BY 4.0 — there is no license fee, royalty, or other charge for adoption.
+- **Social and economic benefit:** the ability of low-income citizens to gradually acquire ownership of assets such as housing, through implementing bodies under the government (such as municipalities), which provides a new avenue for economic participation and strengthens public trust in government policy. This benefit is subject to the Co-Ownership Deed and phasing requirements in Section 4.1, and to confirmation under local law; it is a potential benefit of a successful operational phase, not a promised outcome of the pilot.
+
+---
+
+## 12. Implementation Simulation — Singapore (Proof of Concept)
+
+**Note:** the example below is purely a hypothetical scenario intended to demonstrate how the Framework would function within an actual regulatory environment. This example does not, in any way, represent the endorsement, cooperation, or official participation of the Monetary Authority of Singapore (MAS) or the Government of Singapore, and is provided solely for illustrative and simulation purposes.
+
+**Phase A — Single-Asset Validation (months 1–6).** The tokenization of a 500-tonne aluminum warehouse valued at SGD 2,000,000 — approximately USD 1.5 million based on an assumed exchange rate at the valuation date — within a Singapore free trade zone, as the pilot's primary asset, with one issuer (Asia Metals Pte. Ltd.) and a limited group of participants. Consistent with the Principle of Currency Neutrality (Section 4.3), valuation and token issuance are conducted in Singapore dollars (the host country's official currency). Phase A tests asset verification, issuance, legal rights, controlled transfers, settlement, and a test redemption. **No housing gradual ownership is tested in Phase A** (Section 4.1).
+
+**Phase B — Controlled Multi-Asset Validation (months 7–12).** Two to three additional factories or companies (in the same or a similar industry) tokenize a small portion of their own assets, independently and under the same small-scale conditions. Phase B tests the secondary-market mechanism (Section 3.3) with multiple assets and multiple independent parties, and completes the full redemption cycle. Entry to Phase B requires (a) Phase A assessed against the Phase A gate criteria (Section 2.5) and (b) separate approval by MAS.
+
+This scenario has been deliberately designed to be limited, local, and free of any public offering, so as to test the Framework's legal and technical mechanisms at a small scale.
+
+**Token Structure (FT) for the primary asset:** 200,000 tokens, priced at SGD 10 per token, with a minimum investment of SGD 1,000. Any additional assets from other participating factories would each be tokenized independently, under the same proportional logic.
+
+**Realistic Timeline — Pilot Phases A and B (12 Months):**
+
+Per the definition of Successful Adoption (see Key Definitions), the pilot must continue for at least 12 months without mandatory suspension; months 7 through 12 (Phase B) involve controlled multi-asset validation, continued limited trading, ongoing reporting to MAS, completion of at least one full redemption cycle (Section 5), and independent evaluation of the pilot's final report (Section 2.7).
+
+| Month | Activity |
+|---|---|
+| 1–2 | Legal assessment, consultation with MAS, and submission of the proposal for initial feedback; finalization of agreements with the primary asset owner; confirmation of the token's legal-rights classification under Section 4.4; execution of the custody agreement, including the succession procedure in Section 3.1 |
+| 3–4 | Opening of the Damage Compensation Reserve Fund escrow account under the risk-based rule in Section 3.1 — the 0.5% pilot floor plus the risk add-on set in writing by MAS before issuance; registration of the asset; completion of the per-pilot redemption specification under Sections 5 and 5.1, including the named redemption obligor, the pre-agreed and pre-tested funding source, the named liquidity buffer or standby facility with its amount or formula, and the named liquidity backstop; token issuance for the asset |
+| 5–6 | Commencement of limited trading and reporting to MAS, including at least one standard buy-and-sell token transaction between two independent entities or individuals, and submission of at least one test redemption request for validation under the redemption mechanism (Sections 5 and 5.1); the test redemption is executed through the actual funding source, from request to payment and token burn, within 10 business days; the full redemption cycle is completed in months 7–12 (Phase B) |
+| 7–12 (Phase B) | Entry to Phase B on Phase A success against the Phase A gate criteria (Section 2.5) and separate MAS approval; tokenization by two to three additional factories or companies of a small portion of their own assets; secondary-market evaluation with multiple assets and multiple independent parties; completion of the full redemption cycle (Sections 5 and 5.1); independent evaluation of the pilot's final report (Section 2.7) |
+
+**Costs and Fees (for simulation purposes only):**
+
+| Item | Amount |
+|---|---|
+| Issuance fee (0.5%) | SGD 10,000 |
+
+The full costs table, including the optional annual maintenance fee and the estimated annual transaction fees, is set out in the Operational Companion, Section 12.7, which is authoritative for the simulation's costs.
+
+**Note:** the figures above are illustrative only. The 0.5% issuance fee is distinct from the 0.5% pilot escrow floor (Section 3.1): the fee is a charge for issuance, while the reserve is an escrow held against custodian default or operational disruption. On this asset, the 0.5% floor equals SGD 10,000 (approximately USD 7,500); as Section 3.1 explains, that sum alone is insufficient, and the risk add-on set by MAS before issuance determines the actual reserve. No fee of any kind is payable to the author; the Framework is free to use under CC BY 4.0 (Section 6).
+
+**Redemption walkthrough (updated to Sections 5 and 5.1).** A holder submits a fully digital redemption request at any time. The registry verifies the holding and the request. Payment is made from the pre-agreed funding source named in the issuance terms — in this simulation, issuer reserves held in escrow, backed by the named standby facility — within a maximum of 10 business days for FTs. The liquidity buffer and the standby facility were tested before go-live through the test redemption in months 5–6, and are re-tested at each reporting point. If the funding source cannot pay, the timeline does not create a payment guarantee: the failure is a stop condition under Section 2.6, item 7, the holder is notified, the cure period and escalation in Section 5.1 apply, and the government does not fund the redemption. On execution, the cash equivalent of the tokens (SGD 10 per token) is paid to the holder's account and the redeemed tokens are burned.
+
+### 12.1 Pilot-Phase Risks and Mitigations
+
+No pilot framework is without risk. The following sets out the principal risks (certain or highly probable) and the potential risks (lower probability) of this phase, together with a mitigation strategy for each. This list pertains specifically to the pilot phase; the risks of the Future Operational Phase — which differ in scale and nature — are set out in a Detailed Risk Matrix (Section 7.4, Item 2; see Operational Companion, Section 1).
+
+**Principal Risks:**
+
+- **Absence of final regulatory approval:** notwithstanding initial consultation with MAS, minor adjustments to the mechanisms may prove necessary during implementation. Mitigation: the initial 1-to-2-month window of the pilot is specifically allocated for this purpose (legal assessment and initial feedback).
+- **The Framework's untested status:** this version has never been tested in a live environment. Mitigation: the limited scope of the pilot (a single small asset, no public offering) is specifically designed to minimize the consequences of any potential error; the pilot's output is an evaluation report, not a large-scale executive commitment.
+
+**Potential Risks:**
+
+- **Custodian default or operational disruption:** Mitigation: the primary custodian and the Independent Custody Oversight (Section 3.1), the risk-based Damage Compensation Reserve Fund (Section 3.1), and full-value physical asset insurance (Section 3.1).
+- **Limited liquidity in a small secondary market:** given the small scale of the pilot, the number of participating traders may be limited. Mitigation: the redemption mechanism (Sections 5 and 5.1), including the pre-agreed funding source, the liquidity buffer, the named backstop, and the anti-run mechanism for crisis conditions.
+- **Temporary suspension of pilot implementation due to force majeure:** Mitigation: the defined protocol under Section 8.1, including suspension of up to 12 months and the right to withdraw without penalty thereafter.
+- **Redemption funding failure:** the funding source named under Section 5.1 may prove unable to pay. Mitigation: the pre-go-live liquidity test, the named buffer and backstop, the redemption queue, and the stop condition in Section 2.6, item 7. The government does not fund redemptions.
+
+---
+
+## 13. Soft Failure Protocol
+
+**Purpose:** to ensure the pilot's continued operation under pressure, without a sudden shock to stakeholders — a system that, when it encounters a problem, does not collapse abruptly but instead responds slowly and predictably, allowing room for correction.
+
+### 13.1 Failure in the Public Trust Layer
+
+In the event of negative news or influential rumors concerning the pilot, a three-member response committee (comprising a representative of the host government, a representative of the Implementation Partner, and a communications specialist) shall convene within 48 hours. This committee is required to issue a clarifying public statement through official channels within 72 hours. Should the trust crisis persist, marketing and promotional activity may be temporarily paused for up to 30 days, without suspending trading or investors' redemption rights (Section 5).
+
+### 13.2 Failure in the Technical Layer (Registry Infrastructure Disruption)
+
+Should the registry system (Section 3.2) experience a disruption lasting more than 24 hours, the following regime applies. **The seven-day paper-trading rule in Version 2.2 is replaced in full; paper trading is not permitted.**
+
+1. **Halt new trades and new issuance.** New trades and new issuance are halted immediately. No new trade is entered into the registry and no new token is issued while the disruption continues.
+2. **Offline intake only.** Requests received during the disruption are recorded only in a sequentially numbered, dual-signed offline log. Each entry is numbered in sequence and signed by two authorized persons. The log records the request; it does not execute it.
+3. **No settlement, no transfer of title, no redemption payment.** Until reconciliation under item 4 is complete, there is no settlement of trades, no transfer of title, and no redemption payment. Redemption rights remain legally in force (Section 5), but no redemption payment is made until the registry is reconciled and verified.
+4. **Independent verification before resumption.** Before trading resumes, the offline log is independently verified against the registry: every entry in the log is checked against the registry record, and every discrepancy is resolved. Trading resumes only after that verification is complete.
+5. **Maximum recovery and handover.** The maximum recovery period is **7 business days**. If the registry cannot be restored within 7 business days, the matter is handed over to the emergency protocol in Section 8.2, including the Interim Trustee.
+6. **T+2 suspended and disclosed.** The T+2 settlement ceiling is suspended during the disruption, and the suspension is disclosed to all participants without undue delay.
+7. **Double-spending prevention.** Because no settlement, transfer of title, or redemption payment occurs during the disruption, and because every offline entry is sequentially numbered, dual-signed, and independently verified against the registry before resumption, no token can be spent, transferred, or redeemed twice. Any entry that would duplicate an earlier entry is rejected at verification.
+
+### 13.3 Soft Failure Test During the Pilot
+
+Once during the pilot period, a simulation exercise involving a limited failure scenario (such as a temporary loss of access to the registry system) shall be conducted. The results of this exercise will form part of the pilot's periodic reporting. The exercise must test the halt-and-offline-log regime in Section 13.2, including the dual-signed log and the independent verification before resumption.
+
+---
+
+## Concluding Note
+
+This Framework is published as a public, open standard. It is offered to governments, regulators, companies, and the public in the hope that it will be used, tested, adapted, and improved. Feedback, corrections, and contributions from adopters and the wider community are welcome; future development of the Framework is a matter for its adopters.
+
+The author's name remains attached to this Framework through the attribution requirement in Section 6 — permanently, on every use and every derivative — unless the author himself requests its removal from a particular version under Section 6.6.
+
+**End of Document — Version 2.3, Public Release Edition**
+
+*RWA Tokenization Framework — Founder: Amirhossein Gorbaniyan — Version 2.3 · CC BY 4.0 · 1 December 2026*
