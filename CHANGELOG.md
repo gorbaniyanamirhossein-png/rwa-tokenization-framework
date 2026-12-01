@@ -1,3 +1,60 @@
+# Changelog — RWA Tokenization Framework v2.3 → v2.4
+
+**Version 2.4 — 1 December 2026**
+**Author:** Amirhossein Gorbaniyan, Founder and Principal Architect
+**Licence:** CC BY 4.0 (unchanged). No fee, royalty, veto, approval, or personal privilege in any version from 2.0 onward. Nothing from the v1.22 Sovereign Pilot Edition (royalty Options A/B/C, veto, logo licensing, staged identity disclosure) has been reintroduced.
+
+**Basis of this edition:** a ChatGPT review of v2.3 (Framework scored 82/100, Companion 86/100, set 85/100 — analytical judgements, not certification; no score is claimed in either document). The review of the Framework was done without the Companion file, so v2.4 also re-checked both documents together and fixed the cross-reference mismatches found. The two ChatGPT share links supplied for the review were not readable in the drafting environment (they return only a "see this chat" page), so v2.4 implements the fix list supplied with them; no additional ChatGPT point is claimed to have been addressed.
+
+**Regulations baseline:** unchanged — as of 22 November 2026, except for one correction: the United Kingdom Property (Digital Assets etc) Act 2025 received Royal Assent on 2 December 2025 and came into force that day (UK Parliament / Law Commission). No new regulation, date, or statistic has been invented. New figures in v2.4 (Risk Add-on coefficients, quorum thresholds, 12-month force-majeure cap) are labelled in the text as *proposed pilot requirements set by the national regulator*, not as law.
+
+**Documents in this release:** Framework v2.4 (15,995 words), Operational Companion v2.4 (23,472 words).
+
+---
+
+## 1. Framework v2.4 — the seven fixes
+
+| # | Fix | v2.4 section | What changed |
+|---|---|---|---|
+| F1 | Bankruptcy-remoteness model | Framework §4.4.1 | Three holding structures (segregated custody / SPV / trust), proposed priority order on issuer insolvency (secured → token holders → general unsecured, subject to mandatory host law), explicit statement that the asset is truly remote only where host law + structure make it so, with a required local-counsel opinion, and a 6-step custodian-succession transfer procedure on custodian insolvency. Jurisdiction-dependent throughout; an asset is not issued if local counsel cannot confirm. |
+| F2 | Compensation-reserve computation model | Framework §3.1 | Standard Risk Add-on formula, labelled PROPOSED: Required reserve = 0.5% floor + C × largest-custodian value + S × asset value. C and S are regulator-set pilot parameters, explicitly not derived from loss data (none exists). Worked example on the SGD 2,000,000 pilot asset with illustrative C = 1.0%, S = 0.5% → SGD 40,000 (2.0%). Simultaneous events covered via the S coefficient sized from stress-test scenarios. |
+| F3 | Offline double-spending protocol | Framework §13.2 | Defined as the single shared protocol with Companion §13.5: unique transaction/request ID, sequential numbering, dual-signed verifiable digital signatures, trusted timestamping, hash-chained append-only log, duplicate-request control, 5 conflict-resolution rules, independent reconciliation before resumption, 7-business-day maximum recovery. |
+| F4 | International compliance matrix | Framework §10.2.1 | The "three gating areas" framing is replaced by a full matrix: 8 jurisdictions × 7 areas (bankruptcy/priority, tax, personal-data protection, AML, property/land registration, consumer protection, custody/transfer licensing) with status Settled / Gating / Needs local advice. The three §10.2 gating items are retained inside the matrix as gating items for scale. Bankruptcy/priority, tax, consumer protection, and data protection are honestly "Needs local advice" everywhere. |
+| F5 | Long-term governance | Framework §7.3.1 | Independent standard-development governance with or without a Foundation: member selection, independence, quorum (half present incl. half of government reps; two-thirds for standard changes; 90-day publication for fundamental changes), conflicts of interest, single canonical version publication, 3-stage inter-state dispute resolution, anti-forking rule. |
+| F6 | Force majeure vs redemption | Framework §§8.1, 5, 8.2, 9.2 | §8.1 lists exactly which 6 executive obligations may be suspended up to 12 months and the 5 rights that can NEVER be suspended (redemption right, compensation-fund claims, registry record, custody/insurance, dispute-resolution access), distinguishing delay of execution from suspension of the right. §9.2 reconciles severability at the two levels (non-binding Framework vs binding Implementation Agreement/issuance contracts). |
+| F7 | Cybersecurity criteria | Framework §3.5.1 | Complete pre-go-live cybersecurity checklist: 10 regulator-verified controls (key management, access control, immutable logging, incident response, audit/independent review, backup/recovery, third-party risk, data separation, dual confirmation, encrypted storage). The only standard cited is ISO 27001, already in Companion §4.1; everything else is labelled a proposed procedure. |
+
+## 2. Operational Companion v2.4 — the seven fixes
+
+| # | Fix | v2.4 section | What changed |
+|---|---|---|---|
+| C1 | Initial Capitalisation Mechanism | Companion §2.10 | Shortfall funded by pilot parties in order (issuer → licensed institutions' capitalisation levy → named standby facility), never the government. A Funding Adequacy Certificate signed by the independent auditor and approved by the regulator is a gate before the operational phase; if unfunded, the phase is deferred, not underwritten. Gated also in §9 (Phases 1/4) and §7.1. |
+| C2 | Quantitative Risk Scoring | Companion §§1.1–1.2 | Risk Scoring Methodology: 1–3 likelihood/impact scales with probability and severity definitions, required data sources, independent verification (auditor verifies, regulator confirms), residual measured by re-scoring (1–2 Low / 3 Low–Medium / 4 Medium–Low / 6 Medium / 9 High). Worked example justifies the liquidity-risk Medium–Low residual rating: inherent 2×3=6 (Medium); mitigations reduce impact, not likelihood, to 2×2=4 (Medium–Low), with an explicit correction rule to Medium (6) if the funding source was untested, the buffer unstated, or the backstop undefined. |
+| C3 | Cryptographic Offline Recovery Protocol | Companion §13.5, items 9–11 | Unique transaction ID (`SG-REG-20261201-0007` format), hash chain, verifiable dual digital signatures, auditable time/order, duplicate control, independent recovery/reconciliation, log custody; Interim Trustee duties if recovery exceeds 7 days, including overdue redemption payments paid first in queue order from the named funding source/backstop, never from government funds or the Fund. §§15.3/15.5 cross-reference it rather than restating it. |
+| C4 | Governance Voting and Dispute Rules | Companion §10.9 | Member selection, independence, quorum (majority incl. majority of government reps; two-thirds for standard changes), conflicts, official version publication, inter-state disputes on the three Framework §3.3 levels, mirroring Framework §7.3 terms and naming no forum (Framework §9.1 leaves forum to the Implementation Agreement). |
+| C5 | Fund Allocation Reconciliation | Companion §10.5 | The 5% legal-defence allocation is funded from within the 10% contingency reserve (5% general contingency + 5% ring-fenced legal-defence reserve); reconciled table re-stated totalling 100%, with a separate-levy alternative explicitly requiring it to sit outside the 100%. |
+| C6 | Independent Financial Stress Testing | Companion §§2.9, 12.9 | Independence defined (no financial interest, no outcome-contingent fee, did not design what is tested, reports directly to the regulator, appointed by the regulator); issuer-run tests expressly do not satisfy the section; done annually, before operational go-live, and on any material change. |
+| C7 | Singapore Pilot Financial Validation | Companion §§12.8–12.9 | 7-item validation checklist (real custody/insurance costs, licensing costs, real investor demand, trading volume, liquidity-funding cost, redemption-counterparty default probability) plus independent stress testing of the Singapore model; §§12.8–12.9 state explicitly that the five-year projections are **not guaranteed revenue** — "illustrative arithmetic, not a financial case", actual revenue "may be zero". |
+
+## 3. Cross-document alignment (found while checking both documents together)
+
+| # | Issue | Fix |
+|---|---|---|
+| X1 | Companion v2.3 §13.3 item 2 said the Interim Trustee is "the host government with the largest asset volume", contradicting Framework §8.2. | Companion §13.3 corrected to Framework §8.2: appointed by the national regulator from a person/institution named in advance, or designated by the adopting governments in consultation. |
+| X2 | Companion v2.4 as drafted still referred to "Framework, Version 2.3" as the accompanying edition (Preface, §7.4 map, marker convention, closing note). | Six references updated to Framework, Version 2.4. "Version 2.3" now appears in the Companion only in the version-history paragraph. |
+| X3 | Framework v2.3 §13.2 had no hash-chain or unique-ID language; the Companion's cryptographic protocol could have looked like an invention of the Companion alone. | Framework §13.2 now defines the shared protocol (unique IDs, hash-chained log, signatures, trusted timestamps, conflict rules); Companion §13.5 implements it operationally and cross-references it. |
+| X4 | UK Act citation. | Both documents now state: Property (Digital Assets etc) Act 2025, Royal Assent 2 December 2025, in force that day. |
+
+## 4. Deliberately NOT changed
+
+- **No independent validation claimed.** v2.4 is a drafting revision against a review; it has not been independently validated, live-tested, or endorsed by any regulator, and both documents continue to state that.
+- **No v2.3 design decision reversed.** No royalty, veto, logo licensing, or staged identity disclosure; no government backstop (the designated liquidity backstop is never the government); redemption timelines remain conditional maximums; paper trading remains abolished; the compensation fund remains risk-based with the 0.5% pilot floor; the Interim Trustee remains as defined in v2.3.
+- **No score presented as a result.** The ChatGPT scores (82/100, 86/100) are analytical judgements, not certification; neither document states a new score.
+- **No ESMA/BoE window dates added.** The ESMA CfE (to 15 January 2027) and BoE consultation (to 12 February 2027) dates are not cited in v2.4; they belong in the distribution plan, not in the Framework.
+- **No section of v2.3 silently dropped.** Where a rule was replaced, the replacement is stated in the text and noted here.
+
+---
+
 # Changelog — RWA Tokenization Framework v2.2 → v2.3
 
 **Version 2.3 — 1 December 2026**
