@@ -1,47 +1,37 @@
 # RWA Tokenization Framework — Founder: Amirhossein Gorbaniyan
 
-An open, non-binding framework for the tokenization of real-world assets (real estate, gold, commodities, industrial equipment, and the like), addressed to governments, central banks, financial regulatory authorities, and any other interested party. It sets out a four-layer architecture (off-chain asset layer, sovereign registry layer, regulated market layer, education and public-trust layer), a token legal model for fungible and non-fungible tokens, a redemption mechanism with a mandatory per-pilot liquidity specification, a gated pilot design with measurable success criteria, stop conditions and independent evaluation, and emergency-continuity and soft-failure protocols — designed to require minimal legislative change for a controlled pilot conducted under existing securities law or within a regulatory sandbox.
+**Version 2.5 — 18 December 2026** (current release)
 
-## Version 2.4.1 — current correction release
+An open, non-binding proposal for the tokenization of real-world assets under a sovereign-registry, licensed-custodian, and regulated-market model, with a controlled pilot, quantified risk containment, NAV-based redemption, and a clause-by-clause legal alignment algorithm. Released under CC BY 4.0: no fee, no royalty, no approval, attribution only.
 
-**Version 2.4.1 (4 December 2026) is the current release for future use and supersedes Version 2.4.** It is a transparent errata release: it records the Interim Trustee appointment correction, unifies the official document name and attribution form, rewrites the DLT-market-infrastructure discussion jurisdiction-specifically (including Switzerland's permanent DLT trading-facility licence and Germany's permanent eWpG register regime), source-audits the regulatory survey, aligns and qualifies the government-revenue wording, adds custodian liability-insurance requirements and residual-loss wording, and moves detailed version history from the Prefaces to Appendices. See `CHANGELOG.md` for the full list of changes.
+> **Status, stated plainly:** this Framework is a technical-legal proposal, not a law. It has never been tested in a live environment and is not endorsed by any government, central bank, or regulator. Legal alignment under the accompanying algorithm is a verifiable procedure with evidence grading and local-counsel sign-off gates — not a guarantee of legality in any jurisdiction and not legal advice. All proposed figures (bands, caps, gates, buffers, timelines, fee shares) are proposed pilot requirements for the adopting regulator to set in writing; none is empirically calibrated.
 
-**Version 2.4 (1 December 2026) remains the version submitted to ESMA and the Bank of England.** Version 2.4.1 does not alter that submitted record. Version 2.3 (1 December 2026) was the first public release and is superseded; earlier versions were private drafts and are not published here.
+## Version lineage
 
-**Author role:** Founder and Principal Architect — Amirhossein Gorbaniyan. The official document name is "RWA Tokenization Framework — Founder: Amirhossein Gorbaniyan".
+- **Version 2.4** (1 December 2026) — submitted to ESMA and the Bank of England; that submitted record is unchanged by later versions.
+- **Version 2.4.1** (4 December 2026) — transparent errata release; regulation source audit.
+- **Version 2.5** (18 December 2026) — substantive revision fixing the weaknesses found in a full audit of v2.4.1: specification-by-deferral replaced with parameters, formulas, thresholds, and procedures; one governance model; NAV redemption; single fee waterfall; actual risk matrix; rebuilt Singapore simulation; new Legal Alignment Algorithm. Regulatory statuses are stated as of 18 December 2026 with a review-by date of 30 June 2027.
 
-## Files
+## Files in this package
 
 | File | Contents |
 |---|---|
-| `RWA-Tokenization-Framework-v2.4.1.pdf` | The Framework, Version 2.4.1 (45 pages, A4) |
-| `RWA-Tokenization-Framework-v2.4.1.md` | The Framework, Version 2.4.1 (Markdown source) |
-| `RWA-Operational-Companion-v2.4.1.pdf` | The Operational Companion, Version 2.4.1 (62 pages, A4) |
-| `RWA-Operational-Companion-v2.4.1.md` | The Operational Companion, Version 2.4.1 (Markdown source) |
-| `RWA-Tokenization-Framework-v2.4.pdf` | The Framework, Version 2.4 (41 pages, A4) — version submitted to ESMA and the Bank of England |
-| `RWA-Tokenization-Framework-v2.4.md` | The Framework, Version 2.4 (Markdown source) — submitted version |
-| `RWA-Operational-Companion-v2.4.pdf` | The Operational Companion, Version 2.4 (60 pages, A4) — version submitted to ESMA and the Bank of England |
-| `RWA-Operational-Companion-v2.4.md` | The Operational Companion, Version 2.4 (Markdown source) — submitted version |
-| `RWA-Tokenization-Framework-v2.3.pdf` | The Framework, Version 2.3 (35 pages, A4) — superseded |
-| `RWA-Tokenization-Framework-v2.3.md` | The Framework, Version 2.3 (Markdown source) — superseded |
-| `RWA-Operational-Companion-v2.3.pdf` | The Operational Companion, Version 2.3 (54 pages, A4) — superseded |
-| `RWA-Operational-Companion-v2.3.md` | The Operational Companion, Version 2.3 (Markdown source) — superseded |
-| `REGULATION-SOURCE-AUDIT.md` | Official-source audit of the regulatory survey (4 December 2026) |
-| `CHANGELOG.md` | Changes in Versions 2.4.1, 2.4 and 2.3 |
-| `LICENSE` | Creative Commons Attribution 4.0 International (CC BY 4.0), full legal code |
+| `RWA-Tokenization-Framework-v2.5.md` | Framework (pilot, architecture, token legal model, redemption, governance, legal alignment summary §10.5) — 30,539 words |
+| `RWA-Operational-Companion-v2.5.md` | Operational Companion (risk matrix, compensation fund, custody/valuation, market operations, Singapore simulation, protocols) — 39,194 words |
+| `LEGAL-ALIGNMENT-ALGORITHM.md` | Clause-by-clause international legal alignment algorithm with verified references and worked examples — 8,993 words |
+| `CHANGELOG-v2.4.1-to-v2.5.md` | Complete, reconstructible edit list, reconciliation decisions, and what could not be fixed on paper |
+| `RWA-Tokenization-Framework-v2.5.pdf` | Framework PDF, A4, 76 pages |
+| `RWA-Operational-Companion-v2.5.pdf` | Companion PDF, A4, 96 pages |
+| `SUPPLEMENTARY-ANNEXES-v2.5.md` | Supplementary annexes for ESMA/Bank of England: EMIR Article 47, BoE Q5 assets, haircut methodology, porting/FCD, heading-mapped tables — 12,225 words |
+| `SUPPLEMENTARY-ANNEXES-v2.5.pdf` | Supplementary Annexes PDF, A4, 32 pages |
+| `LEGAL-ALIGNMENT-ALGORITHM-v2.5.pdf` | Legal Alignment Algorithm PDF, A4, 27 pages |
 
-The Operational Companion sets out the operational detail supporting the Framework: the detailed risk matrix, the full damage compensation reserve fund, asset-layer and registry operations, worked token models, the detailed redemption procedure, jurisdictional adaptation examples, the implementation roadmap, the governance memorandum, the special-circumstances guide, the full simulation, the extended protocols, and the lighter-weight company layer.
+Word counts by `wc -w` on the Markdown sources. SHA-256 hashes of the Markdown sources and PDFs are recorded in the release notes at publication; the canonical version is identified by its hash in the transparency ledger (Framework, Section 7).
+
+## How the documents relate
+
+The Framework governs principles and holder rights; the Companion governs procedure; on conflict, the provision more protective of holders applies until reconciled by errata. The Legal Alignment Algorithm governs how any adoption tests each clause against host law before issuance — no issuance before local-counsel sign-off on all material clauses.
 
 ## License
 
-This repository is released under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**. You are free to share and adapt the Framework and the Companion, including for commercial purposes, provided you give appropriate credit to the author. See `LICENSE` for the full legal code, or visit https://creativecommons.org/licenses/by/4.0/.
-
-**Attribution:** every use, reproduction, distribution, and adaptation must credit "RWA Tokenization Framework — Founder: Amirhossein Gorbaniyan", include a link to this Framework and to the CC BY 4.0 license, and indicate if changes were made. Attribution must not suggest that the author endorses any particular use or adopter. No fee, royalty, or approval is required for any use of this Framework.
-
-## Status and limits — please read
-
-- This Framework is a **technical-legal proposal, not a law**. Its provisions are non-binding until they are incorporated, by reference or in substance, into a duly executed Implementation Agreement between the parties concerned. Adopting governments remain responsible for aligning the Framework with their own legislation, with the support of licensed local counsel.
-- The Framework **has never been tested in a live environment**. Its simulation (a hypothetical single-asset pilot in a Singapore free trade zone) is illustrative only and does not represent the endorsement, cooperation, or official participation of the Monetary Authority of Singapore or the Government of Singapore.
-- Nothing in this repository claims endorsement by any government, central bank, or regulator, including the Monetary Authority of Singapore, the Bank of England, the Financial Conduct Authority, or the European Securities and Markets Authority.
-- The regulatory survey was source-audited on **4 December 2026**; that audit is a source check, not independent legal verification, and statuses and dates must be confirmed with licensed local counsel before any activity begins.
-- The author holds no executive, regulatory, financial, or advisory role in any adoption of this Framework.
+Creative Commons Attribution 4.0 International (CC BY 4.0). Attribution to the official document name, "RWA Tokenization Framework — Founder: Amirhossein Gorbaniyan," with a link to the Framework and the license, indicating if changes were made. Modified versions must use a different name and may not suggest endorsement by the author (Framework, Section 6).
